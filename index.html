@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Tarifas de Transporte</title>
+</head>
+<body>
+  <h1>Calculadora de Tarifas de Transporte</h1>
+   
+  <script>
+    let nombre = prompt("Ingrese su nombre:");
+    let tipoTransporte = parseInt(prompt("Seleccione el tipo de transporte:\n1. Bus Urbano\n2. Metro\n3. Taxi\n4. Intermunicipal"));
+    let condicion = parseInt(prompt("Seleccione su condición especial:\n1. Estudiante\n2. Adulto mayor\n3. Ninguna"));
+
+    let valorBase;
+    let nombreTransporte;
+
+    switch (tipoTransporte) {
+      case 1:
+        valorBase = 2500;
+        nombreTransporte = "Bus Urbano";
+        break;
+      case 2:
+        valorBase = 2800;
+        nombreTransporte = "Metro";
+        break;
+      case 3:
+        valorBase = 5000;
+        nombreTransporte = "Taxi";
+        break;
+      case 4:
+        valorBase = 10000;
+        nombreTransporte = "Intermunicipal";
+        break;
+      default:
+        alert("Opción de transporte no válida");
+        
+    }
+    
+    let descuento = 0;
+    let tipoCondicion;
+
+     if (condicion === 1) {descuento = 0.20;tipoCondicion = "Estudiante";} 
+     else if (condicion === 2) {descuento = 0.30; tipoCondicion = "Adulto mayor";} 
+     else {descuento = 0;tipoCondicion = "Ninguna";}
+
+    let valorDescuento = valorBase * descuento;
+    let valorFinal = valorBase - valorDescuento;
+
+    document.write(`
+      <h2>Resultado del Cálculo</h2>
+      <p><strong>Nombre del usuario:</strong> ${nombre}</p>
+      <p><strong>Tipo de transporte:</strong> ${nombreTransporte}</p>
+      <p><strong>Condición especial:</strong> ${tipoCondicion}</p>
+      <p><strong>Descuento aplicado:</strong> ${descuento * 100-descuento}%</p>
+      <p><strong>valor sin descuento:</strong> ${valorBase}</p>
+      <p><strong>Valor total a pagar:</strong> $${valorFinal.toLocaleString()}</p>
+    `);
+  </script>
+</body>
+</html>
